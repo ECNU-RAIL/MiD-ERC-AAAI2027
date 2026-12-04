@@ -2,59 +2,89 @@
 # MiD-ERC
 
 **Mind the Divergence: Divergence-Guided Reliability-Aware Fusion and Adaptive LLM Prompting for Conversational Emotion Recognition**
+<p align="center">
+  <b>🎉 Accepted to AAAI 2027</b>
+  <br>
+  📄 <a href="https://arxiv.org/abs/2611.08860">Paper (arXiv:2611.08860)</a>
+</p>
 
-Accepted to **AAAI 2027** · [Paper (arXiv:2611.08860)](https://arxiv.org/abs/2611.08860)
+📌 Overview
 
-This repository provides training and inference code for multimodal conversational emotion recognition on IEMOCAP and MELD. MiD-ERC uses dialogue context, modality-specific emotion predictions, predictive divergence, and modality reliability to adapt cross-modal fusion and LLM prompting.
+This repository provides training and inference code for multimodal conversational emotion recognition on IEMOCAP and MELD.
 
-## Installation
+MiD-ERC leverages dialogue context, modality-specific emotion predictions, predictive divergence, and modality reliability to adapt cross-modal fusion and LLM prompting. By explicitly modeling predictive disagreement and modality reliability, MiD-ERC dynamically adjusts multimodal information exchange and LLM reasoning strategies.
 
-The environment used for this code has Python 3.10, PyTorch 2.4.0 with CUDA 12.1, Transformers 4.49.0, and PEFT 0.18.1. Install the pinned CUDA 12.1 PyTorch stack and project dependencies with:
+🛠️ Installation
 
-```bash
+💻 Environment Setup
+
+The environment used for this code has Python 3.10, PyTorch 2.4.0 with CUDA 12.1, Transformers 4.49.0, and PEFT 0.18.1.
+
+Install the pinned CUDA 12.1 PyTorch stack and project dependencies with:
+
 cd MiD-ERC
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-```
 
-Check that the NVIDIA driver supports CUDA 12.1. The tested environment used PyTorch `2.4.0+cu121`; other GPU/CUDA combinations may require installing a matching PyTorch wheel and adjusting the PyTorch pins in `requirements.txt`.
+Note: Check that the NVIDIA driver supports CUDA 12.1. The tested environment used PyTorch 2.4.0+cu121; other GPU/CUDA combinations may require installing a matching PyTorch wheel and adjusting the PyTorch pins in requirements.txt.
 
-Download [Qwen2.5-7B-Instruct from Hugging Face](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) separately, then set its local path:
+🤖 LLM Backbone
 
-```bash
+Download Qwen2.5-7B-Instruct from Hugging Face separately, then configure its local path:
+
 export MID_LLM_PATH=/path/to/Qwen2.5-7B-Instruct
-```
 
-## Data preparation
+📂 Data Preparation
 
 MiD-ERC uses InstructERC-format dataset split JSON files and precomputed multimodal feature bundles.
 
+📥 Dataset Download
+
+Download data_meld_iemocap.zip from Baidu Netdisk and extract it into the repository's data/ directory. The archive contains two folders:
+
+meld/
+
+iemocap/
+
+Download Information:
+
+🔗 Baidu Netdisk: Download Dataset
+
+🔑 Extraction Code: mhav
+
+📑 Dataset Structure
+
 For each dataset, data_root should point to a directory containing the following files:
 
-train.json: Training split.
+File
 
-test.json: Test split.
+Description
 
-valid.json: Validation split, used for validation inference.
+train.json
+
+Training split
+
+test.json
+
+Test split
+
+valid.json
+
+Validation split, used for validation inference
 
 Please update the local data paths in the corresponding YAML configuration file according to your environment.
 
-Dataset Download
+⚙️ YAML Configuration
 
-Download data_meld_iemocap.zip from Baidu Netdisk and extract it into the repository's data/ directory. The archive contains two folders: meld/ and iemocap/.
-
-Baidu Netdisk: https://pan.baidu.com/s/1_uZzLijyxnI17Po1wvRpDw
-
-Extraction Code: mhav
-
-YAML Configuration Example
+The released configurations use the following directory structure:
 
 datasets:
   instructerc_features:
     data_root: data/iemocap/window_8
     feature_root: data/iemocap/features
+
 Where:
 
 data_root: Path to the directory containing the dataset split JSON files.
@@ -63,89 +93,217 @@ feature_root: Path to the directory containing the precomputed multimodal featur
 
 For details about the input format, required annotation fields, label order, feature dimensions, and dialogue-context construction, please refer to docs/DATA_FORMAT.md.
 
-## Training
+📝 Additional Notes
 
-Run from the repository root after configuring `MID_LLM_PATH`, `data_root`, and `feature_root`:
+The split annotations and precomputed feature bundles for the IEMOCAP and MELD datasets are provided in the data/ directory. These files are excluded from Git version control through .gitignore and are not part of the source code repository.
 
-```bash
+When setting up the project in a new environment or a fresh checkout, please obtain the datasets separately in accordance with their respective licenses.
+
+Note: Raw media files and pretrained model weights are not included in the repository and must be obtained separately if required.
+
+🚀 Training
+
+Run the following commands from the repository root after configuring MID_LLM_PATH, data_root, and feature_root.
+
+▶️ Train on IEMOCAP
+
 torchrun --standalone --nproc_per_node=1 train.py \
-  --cfg-path train_configs/MiD_iemocap.yaml
+    --cfg-path train_configs/MiD_iemocap.yaml
+
+▶️ Train on MELD
 
 torchrun --standalone --nproc_per_node=1 train.py \
-  --cfg-path train_configs/MiD_meld.yaml
-```
+    --cfg-path train_configs/MiD_meld.yaml
 
-Training logs, resolved configurations, and checkpoints are written under `output/`. Override config values with `--options`:
+Training logs, resolved configurations, and checkpoints are written under output/.
 
-```bash
+🔧 Customize Training Settings
+
+Override configuration values using --options:
+
 torchrun --standalone --nproc_per_node=1 train.py \
-  --cfg-path train_configs/MiD_iemocap.yaml \
-  --options run.batch_size_train=2 run.max_epoch=10
-```
+    --cfg-path train_configs/MiD_iemocap.yaml \
+    --options run.batch_size_train=2 run.max_epoch=10
 
-The released YAMLs use Qwen2.5-7B-Instruct, BF16, LoRA rank 16, and 10 epochs. IEMOCAP and MELD use per-process batch sizes 2 and 3, respectively. Full settings are in [`train_configs/MiD_iemocap.yaml`](train_configs/MiD_iemocap.yaml) and [`train_configs/MiD_meld.yaml`](train_configs/MiD_meld.yaml).
+📊 Default Configuration
 
-## Inference
+The released YAML configurations use the following settings:
 
-The released configs already point to the local data under `data/`. Set the
-Qwen base-model path and the trained checkpoint path, then run inference on
-the included full test split. No external annotation file is needed for this
-full-split evaluation:
+Setting
 
-```bash
+Value
+
+LLM Backbone
+
+Qwen2.5-7B-Instruct
+
+Precision
+
+BF16
+
+LoRA Rank
+
+16
+
+Training Epochs
+
+10
+
+IEMOCAP Batch Size
+
+2
+
+MELD Batch Size
+
+3
+
+Full configuration details are available in:
+
+train_configs/MiD_iemocap.yaml
+
+train_configs/MiD_meld.yaml
+
+🔍 Inference
+
+The released configurations already point to the local data under data/. Set the Qwen base-model path and the trained checkpoint path, then run inference on the included full test split.
+
+No external annotation file is needed for this full-split evaluation.
+
+🎯 IEMOCAP Evaluation
+
 export MID_LLM_PATH=/path/to/Qwen2.5-7B-Instruct
 
 python inference.py \
-  --cfg-path train_configs/MiD_iemocap.yaml \
-  --checkpoint /path/to/iemocap_checkpoint.pth \
-  --output-dir output/iemocap_test \
-  --dataset-split test --batch-size 1 \
-  --inference-dtype bfloat16 --max-new-tokens 8
-# Reads data/iemocap/window_8/test.json and data/iemocap/features/*.npz.
+    --cfg-path train_configs/MiD_iemocap.yaml \
+    --checkpoint /path/to/iemocap_checkpoint.pth \
+    --output-dir output/iemocap_test \
+    --dataset-split test --batch-size 1 \
+    --inference-dtype bfloat16 --max-new-tokens 8
+
+# Reads data/iemocap/window_8/test.json
+# and data/iemocap/features/*.npz.
+
+🎯 MELD Evaluation
 
 python inference.py \
-  --cfg-path train_configs/MiD_meld.yaml \
-  --checkpoint /path/to/meld_checkpoint.pth \
-  --output-dir output/meld_test \
-  --dataset-split test --batch-size 1 \
-  --inference-dtype bfloat16 --max-new-tokens 8
-# Reads data/meld/window_6/test.json and data/meld/features/*.npz.
-```
+    --cfg-path train_configs/MiD_meld.yaml \
+    --checkpoint /path/to/meld_checkpoint.pth \
+    --output-dir output/meld_test \
+    --dataset-split test --batch-size 1 \
+    --inference-dtype bfloat16 --max-new-tokens 8
 
-Each run writes `predictions.json` and `predictions.csv` with sample IDs, gold labels, generated answers, first-token label probabilities, accuracy, and weighted F1. The included test split contains 1,623 IEMOCAP examples and 2,610 MELD examples. If generation does not contain a recognized label, the prediction falls back to the label with the highest first-token probability. Those probabilities use the full vocabulary softmax and are not renormalized over the emotion labels.
+# Reads data/meld/window_6/test.json
+# and data/meld/features/*.npz.
 
-For a selected set of rows, pass `--annotation-json`. If that file does not include all turns required to reconstruct dialogue context, pass the canonical split annotation with `--context-annotation-json`. Use `--resume` only when the checkpoint, config, sample list, and output directory are unchanged. Keep batch size fixed when reproducing results because it can affect numerical outputs.
+📈 Evaluation Outputs
 
-## Model overview
+Each inference run generates:
 
-Each modality has its own dialogue context encoder and emotion classifier. Normalized Jensen-Shannon divergence among the unimodal emotion distributions measures predictive disagreement. MiD-ERC uses divergence and sample-specific modality reliability to:
+predictions.json
 
-1. Gate cross-modal feature exchange.
-2. Weight modality evidence during fusion.
-3. Select a consistency or comparison policy for the LLM prompt.
+predictions.csv
 
-Training uses standard emotion labels and auxiliary unimodal, reliability, and entropy losses. It does not require conflict-specific annotations or an external retrieval system. See the [paper](https://arxiv.org/abs/2611.08860) for method details and experimental analysis.
+These files contain:
 
-## Repository layout
+Sample IDs
 
-```text
+Ground-truth labels
+
+Generated answers
+
+First-token label probabilities
+
+Accuracy
+
+Weighted F1-score
+
+The included test splits contain:
+
+Dataset
+
+Test Examples
+
+IEMOCAP
+
+1,623
+
+MELD
+
+2,610
+
+Prediction Details:
+
+If the generated answer does not contain a recognized emotion label, the prediction falls back to the label with the highest first-token probability.
+
+First-token probabilities are computed using the full vocabulary softmax and are not renormalized over the emotion labels.
+
+⚙️ Advanced Inference Options
+
+For a selected set of rows, pass --annotation-json.
+
+If that file does not include all turns required to reconstruct dialogue context, pass the canonical split annotation using --context-annotation-json.
+
+Use --resume only when the checkpoint, configuration, sample list, and output directory remain unchanged.
+
+Reproducibility Note: Keep the batch size fixed when reproducing results, as it can affect numerical outputs.
+
+🧩 Model Overview
+
+MiD-ERC consists of modality-specific dialogue context encoders and emotion classifiers. Normalized Jensen-Shannon divergence among unimodal emotion distributions is used to measure predictive disagreement.
+
+By jointly considering predictive divergence and sample-specific modality reliability, MiD-ERC dynamically adapts three key components:
+
+1. 🔄 Divergence-Guided Feature Exchange
+
+Predictive divergence guides the gating mechanism for cross-modal feature exchange, allowing the model to adaptively control information interaction between modalities.
+
+2. ⚖️ Reliability-Aware Multimodal Fusion
+
+Modality reliability is used to weight modality-specific evidence during fusion, helping the model account for differences in the quality and consistency of multimodal predictions.
+
+3. 💬 Adaptive LLM Prompting
+
+The model selects between consistency-oriented and comparison-oriented prompting policies according to predictive divergence and modality reliability.
+
+🏋️ Training Objectives
+
+Training uses standard emotion labels together with auxiliary unimodal, reliability, and entropy losses.
+
+Importantly, MiD-ERC does not require conflict-specific annotations or an external retrieval system.
+
+For further methodological details and experimental analysis, please refer to the paper.
+
+🗃️ Repository Structure
+
 MiD-ERC/
+│
 ├── train.py                         # Training entry point
 ├── inference.py                     # Direct-label inference
+│
 ├── train_configs/                   # IEMOCAP and MELD configurations
-├── data/                             # Local split annotations and feature bundles (git-ignored)
-├── myMiD/models/mid.py              # Main model and training losses
-├── myMiD/models/mid_context.py      # Dialogue context, graph, and fusion modules
-├── myMiD/datasets/                  # Feature loading and prompt construction
-├── myMiD/runners/                   # Training loop, optimizer, and checkpoints
-├── docs/DATA_FORMAT.md              # Annotation and feature schema
-├── docs/validation.json             # Extraction and inference checks
-└── THIRD_PARTY.md                   # Third-party attribution and license notes
-```
+│
+├── data/                             # Local annotations and feature bundles
+│                                     # (git-ignored)
+│
+├── myMiD/
+│   ├── models/
+│   │   ├── mid.py                   # Main model and training losses
+│   │   └── mid_context.py           # Dialogue context, graph, and fusion
+│   │
+│   ├── datasets/                    # Feature loading and prompt construction
+│   │
+│   └── runners/                     # Training loop, optimizer, checkpoints
+│
+├── docs/
+│   ├── DATA_FORMAT.md               # Annotation and feature schema
+│   └── validation.json              # Extraction and inference checks
+│
+└── THIRD_PARTY.md                   # Third-party attribution and licenses
 
-## Citation
+📚 Citation
 
-```bibtex
+If you find this work useful in your research, please consider citing our paper:
+
 @article{wang2026mind,
   title         = {Mind the Divergence: Divergence-Guided Reliability-Aware Fusion and Adaptive LLM Prompting for Conversational Emotion Recognition},
   author        = {Wang, Jingwen and Li, Jiao and Qian, Yuhang and Wang, Yuyin and Zhang, Min},
@@ -154,4 +312,7 @@ MiD-ERC/
   eprint        = {2611.08860},
   archivePrefix = {arXiv}
 }
-```
+
+<p align="center">
+  ⭐ If you find this repository helpful, please consider giving it a star!
+</p>
