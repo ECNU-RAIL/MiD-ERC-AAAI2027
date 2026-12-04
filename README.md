@@ -1,13 +1,5 @@
 # MiD-ERC-AAAI2027
-# MiD-ERC
-
 **Mind the Divergence: Divergence-Guided Reliability-Aware Fusion and Adaptive LLM Prompting for Conversational Emotion Recognition**
-<p align="center">
-  <b>🎉 Accepted to AAAI 2027</b>
-  <br>
-  📄 <a href="https://arxiv.org/abs/2611.08860">Paper (arXiv:2611.08860)</a>
-</p>
-
 📌 Overview
 
 This repository provides training and inference code for multimodal conversational emotion recognition on IEMOCAP and MELD.
@@ -18,9 +10,33 @@ MiD-ERC leverages dialogue context, modality-specific emotion predictions, predi
 
 💻 Environment Setup
 
-The environment used for this code has Python 3.10, PyTorch 2.4.0 with CUDA 12.1, Transformers 4.49.0, and PEFT 0.18.1.
+The environment used for this code has the following dependencies:
 
-Install the pinned CUDA 12.1 PyTorch stack and project dependencies with:
+Component
+
+Version
+
+Python
+
+3.10
+
+PyTorch
+
+2.4.0
+
+CUDA
+
+12.1
+
+Transformers
+
+4.49.0
+
+PEFT
+
+0.18.1
+
+Install the pinned CUDA 12.1 PyTorch stack and project dependencies:
 
 cd MiD-ERC
 python -m venv .venv
@@ -28,7 +44,7 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 
-Note: Check that the NVIDIA driver supports CUDA 12.1. The tested environment used PyTorch 2.4.0+cu121; other GPU/CUDA combinations may require installing a matching PyTorch wheel and adjusting the PyTorch pins in requirements.txt.
+Note: Check that the NVIDIA driver supports CUDA 12.1. The tested environment used PyTorch 2.4.0+cu121. Other GPU/CUDA combinations may require installing a matching PyTorch wheel and adjusting the PyTorch pins in requirements.txt.
 
 🤖 LLM Backbone
 
@@ -48,11 +64,21 @@ meld/
 
 iemocap/
 
-Download Information:
+Download Information
 
-🔗 Baidu Netdisk: Download Dataset
+Details
 
-🔑 Extraction Code: mhav
+🔗 Baidu Netdisk
+
+Download Dataset
+
+🔑 Extraction Code
+
+mhav
+
+📦 Archive
+
+data_meld_iemocap.zip
 
 📑 Dataset Structure
 
@@ -85,11 +111,17 @@ datasets:
     data_root: data/iemocap/window_8
     feature_root: data/iemocap/features
 
-Where:
+Parameter
 
-data_root: Path to the directory containing the dataset split JSON files.
+Description
 
-feature_root: Path to the directory containing the precomputed multimodal feature bundles.
+data_root
+
+Directory containing the dataset split JSON files
+
+feature_root
+
+Directory containing the precomputed multimodal feature bundles
 
 For details about the input format, required annotation fields, label order, feature dimensions, and dialogue-context construction, please refer to docs/DATA_FORMAT.md.
 
@@ -157,11 +189,7 @@ MELD Batch Size
 
 3
 
-Full configuration details are available in:
-
-train_configs/MiD_iemocap.yaml
-
-train_configs/MiD_meld.yaml
+Full configuration details are available in train_configs/MiD_iemocap.yaml and train_configs/MiD_meld.yaml.
 
 🔍 Inference
 
@@ -197,25 +225,49 @@ python inference.py \
 
 📈 Evaluation Outputs
 
-Each inference run generates:
+Each inference run generates two prediction files:
+
+Output File
+
+Description
 
 predictions.json
 
+Detailed prediction results in JSON format
+
 predictions.csv
 
-These files contain:
+Prediction results in CSV format
+
+The prediction files contain the following information:
+
+Metric / Field
+
+Description
 
 Sample IDs
 
-Ground-truth labels
+Identifiers of test samples
 
-Generated answers
+Ground-truth Labels
 
-First-token label probabilities
+Reference emotion labels
+
+Generated Answers
+
+LLM-generated responses
+
+First-token Label Probabilities
+
+Probability scores for emotion labels
 
 Accuracy
 
+Overall classification accuracy
+
 Weighted F1-score
+
+Weighted F1 evaluation metric
 
 The included test splits contain:
 
@@ -231,6 +283,10 @@ MELD
 
 2,610
 
+Total
+
+4,233
+
 Prediction Details:
 
 If the generated answer does not contain a recognized emotion label, the prediction falls back to the label with the highest first-token probability.
@@ -242,6 +298,22 @@ First-token probabilities are computed using the full vocabulary softmax and are
 For a selected set of rows, pass --annotation-json.
 
 If that file does not include all turns required to reconstruct dialogue context, pass the canonical split annotation using --context-annotation-json.
+
+Argument
+
+Purpose
+
+--annotation-json
+
+Specifies the annotation file for selected samples
+
+--context-annotation-json
+
+Specifies the canonical split annotation for dialogue-context reconstruction
+
+--resume
+
+Resumes inference from existing outputs
 
 Use --resume only when the checkpoint, configuration, sample list, and output directory remain unchanged.
 
@@ -313,6 +385,4 @@ If you find this work useful in your research, please consider citing our paper:
   archivePrefix = {arXiv}
 }
 
-<p align="center">
-  ⭐ If you find this repository helpful, please consider giving it a star!
-</p>
+⭐ If you find this repository useful, please consider giving it a star!
