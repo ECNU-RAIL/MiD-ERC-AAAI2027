@@ -1,0 +1,141 @@
+model:
+  arch: mid
+  model_type: pretrain_vicuna
+
+  use_precomputed_features: True
+  precomputed_text_dim: 1024
+  precomputed_audio_dim: 300
+  precomputed_visual_dim: 342
+  precomputed_text_mode: textf1
+  include_multi_token: True
+  include_text_token: True
+  use_dialoguegcn_context: False
+  use_mid_context: True
+  use_causal_prompting: False
+  include_symbol_token: True
+  num_symbol_query_token: 6
+  include_relation_token: True
+  num_relation_query_token: 96
+  relation_div_threshold: 0.05
+
+  dialoguegcn_n_speakers: 6
+  mid_hidden_dim: 128
+  mid_attention_heads: 4
+  mid_dropout: 0.3
+  mid_gate_hidden_dim: 64
+  mid_graph_hidden_dim: 64
+  mid_tau0: 0.5
+  mid_alpha: 2.0
+  mid_gate_prior_beta: 2.0
+  mid_uni_loss_weight: 0.8
+  mid_rel_loss_weight: 0.15
+  mid_ent_loss_weight: 0.05
+  mid_gate_loss_weight: 0.0
+  num_emotion_classes: 7
+
+  frozen_video_proj: False
+  frozen_video_Qformer: True
+  frozen_audio_Qformer: True
+  frozen_audio_proj: False
+  frozen_multi_Qformer: True
+  frozen_multi_llama_proj: False
+  frozen_llm: False
+
+  multi_fusion_type: attention
+  video_fusion_type: attention
+  audio_fusion_type: attention
+  image_fusion_type: mean
+
+  ckpt: ""
+  ckpt_2: ""
+
+  llama_model: "Qwen25"
+  llm_torch_dtype: "bfloat16"
+  acoustic_encoder: "HUBERT_LARGE"
+  visual_encoder: "CLIP_VIT_LARGE"
+
+  num_audio_query_token: 20
+  num_video_query_token: 20
+  num_multi_query_token: 9
+  num_image_query_token: 1
+  num_text_query_token: 20
+
+  max_length: 1024
+
+  vis_processor:
+    train:
+      name: "alpro_video_train"
+      n_frms: 8
+      image_size: 224
+  text_processor:
+    train:
+      name: "blip_caption"
+  img_processor:
+    train:
+      name: "blip2_image_train"
+      image_size: 224
+
+datasets:
+  instructerc_features:
+    data_type: features
+    face_or_frame: 'multiframe_audio_frame_text'
+    label_type: 'emotion_label'
+    split: 'train'
+    data_root: 'data/meld/window_6'
+    feature_root: 'data/meld/features'
+    use_context_feature_sequence: True
+    feature_context_window: 6
+    max_context_window: 12
+    use_causal_prompting: False
+    causal_prompt_history_window: 6
+    n_speakers: 6
+
+run:
+  task: video_text_pretrain
+
+  lr_sched: "linear_warmup_cosine_lr"
+  init_lr: 2e-5
+  min_lr: 1e-6
+  warmup_lr: 1e-7
+  weight_decay: 0.05
+
+  max_epoch: 10
+  iters_per_epoch: 1000
+  warmup_steps: 1000
+
+  batch_size_train: 3
+  batch_size_eval: 100
+
+  seed: 2026
+  num_workers: 4
+
+  amp: True
+  resume_ckpt_path: null
+
+  evaluate: False
+  train_splits: ["train"]
+
+  device: "cuda"
+  world_size: 1
+  dist_url: "env://"
+  distributed: True
+
+inference:
+  task: video_text_pretrain
+
+  vis_processor:
+    train:
+      name: "alpro_video_eval"
+      n_frms: 8
+      image_size: 224
+  text_processor:
+    train:
+      name: "blip_caption"
+  img_processor:
+    train:
+      name: "blip2_image_eval"
+      image_size: 224
+
+  face_or_frame: 'xxx'
+  base_root: 'output/results'
+  ckpt_root: xxx

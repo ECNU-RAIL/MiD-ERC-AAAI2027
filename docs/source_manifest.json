@@ -1,0 +1,152 @@
+{
+  "myMiD/common/config.py": {
+    "source": "MID/my_affectgpt/common/config.py",
+    "source_sha256": "9d62150e2880b6330a0f680cec80f3e02a610ecc6d263bf8f82bf0c5f6753af7",
+    "release_sha256": "ff934b998b6dfd56e9432316c2c588794f6b6d95afe6809d8c7cb2b756c2fab3"
+  },
+  "myMiD/common/registry.py": {
+    "source": "MID/my_affectgpt/common/registry.py",
+    "source_sha256": "572b9228428b8997e4755c9d42a9fcd9d1f1d5bbedeb05a35ae013bca4173ca4",
+    "release_sha256": "bbfbfa49b69d94d0d583d296244f2077118dd7bbdc05d4d6020752c53dbb5e0c"
+  },
+  "myMiD/common/dist_utils.py": {
+    "source": "MID/my_affectgpt/common/dist_utils.py",
+    "source_sha256": "f3ebcfc074900203cdd8a9bf682b1826065cfbf5600689e88edb35315e62de57",
+    "release_sha256": "e78e9f7ab72d605d5ec7047925a121ef787cd2991ccd0cbfb254372ab6b2aa21"
+  },
+  "myMiD/common/logger.py": {
+    "source": "MID/my_affectgpt/common/logger.py",
+    "source_sha256": "ad21fe96f66226dd031d63ba52e88a40e9f3ed02af8aaff42464f7dd71330c5e",
+    "release_sha256": "be38b277e0d29df43ef071c77604bd386264ebccb34c6107a100651e1bb8ba73"
+  },
+  "myMiD/common/optims.py": {
+    "source": "MID/my_affectgpt/common/optims.py",
+    "source_sha256": "65ac9c844228efbca3e04c542501ed93ee93f9241f2da6c5dd3a4ecf3379ef95",
+    "release_sha256": "4bee4a7892843ebb3c95b10989ee89aedbe938471a4140b8ead1912fe79caa8d"
+  },
+  "myMiD/common/utils.py": {
+    "source": "MID/my_affectgpt/common/utils.py",
+    "source_sha256": "3ba7db235b6d23bcba913978ae1cfba69d635a27a26101119ac3f59aab55f192",
+    "release_sha256": "1f74eaba36c11ce706171f73b4dea2b14952c0f8cba603427fae800eb14781c0"
+  },
+  "myMiD/models/base_model.py": {
+    "source": "MID/my_affectgpt/models/base_model.py",
+    "source_sha256": "f756caf3f6fb04b0d44dbe005df1ae7580079e7be8dfe4a2c0a47b0b2c32a15f",
+    "release_sha256": "904a8a0575ced31d32892a1d0ad9cc43b5820926c8d01e13cc1bb1d0405d700e"
+  },
+  "myMiD/models/checkpoint_compat.py": {
+    "source": "MID/my_affectgpt/models/checkpoint_compat.py",
+    "source_sha256": "9ae1ac20cebab050b624ad28c2ed8a64cc5caea4c8c142691a2b47a25551b1de",
+    "release_sha256": "6701bc833e24bd0b8d7c6a9952e65bef13e4cfa47e2eb172a53621c1141ef664"
+  },
+  "myMiD/tasks/base_task.py": {
+    "source": "MID/my_affectgpt/tasks/base_task.py",
+    "source_sha256": "861208c784863049d64343ceea3b6d8492f78a8bd06fc3188330b18d51b6b214",
+    "release_sha256": "1855514d36fb6453a636f3eda53874334a6899d99f6cd82ceca20ac0c84a7d4f"
+  },
+  "myMiD/tasks/video_text_pretrain.py": {
+    "source": "MID/my_affectgpt/tasks/video_text_pretrain.py",
+    "source_sha256": "ebfcc670a0d87ebfd2ca66341ab82a281d264e7136a88bf0d84c9aa1ea4e9d4e",
+    "release_sha256": "2c7d9b1547680d4a7b80c721705a2a1f85ac979843231fed0938ade828dab911"
+  },
+  "myMiD/runners/runner_base.py": {
+    "source": "MID/my_affectgpt/runners/runner_base.py",
+    "source_sha256": "00333b46c4977f0a2d9ee675184c1068bd37a691c884eba916bee04d264fe422",
+    "release_sha256": "217ef4d0fb2289c69a7d3e446d5573fb5fd017eac5d389b207333eaba7335bb0"
+  },
+  "myMiD/runners/__init__.py": {
+    "source": "MID/my_affectgpt/runners/__init__.py",
+    "source_sha256": "d065c825df0b8e99a598d362063f67e307ee8e66de2bc121c35a50220985a791",
+    "release_sha256": "3f49b98e3b4b722676e7af01e0ae0d96f837bf48047e8fad3f6855a91af9e5bd"
+  },
+  "myMiD/datasets/data_utils.py": {
+    "source": "MID/my_affectgpt/datasets/data_utils.py",
+    "source_sha256": "bb68a65218b8dac7e79542de8234430d10076055ad116c2190c276913b6c5083",
+    "release_sha256": "39f5739d2cba6c5962481f874d7c2a0f5ea18d16d2d18c6a3207a9cf9bd9c69d"
+  },
+  "myMiD/datasets/datasets/dataloader_utils.py": {
+    "source": "MID/my_affectgpt/datasets/datasets/dataloader_utils.py",
+    "source_sha256": "000a44d3076b6cf9c2487468406e65155a82556207f364b24cdd821979502e13",
+    "release_sha256": "ef2b740a578fa0befd6da6bf08ec4c3b25681c2492332e00246e9e1e22d52fc5"
+  },
+  "myMiD/tasks/__init__.py": {
+    "source": "MID/my_affectgpt/tasks/__init__.py",
+    "source_sha256": "5659a733a1a7ef66e79c419fd5f67695a25cf57ee814d8937eed62c6d08473da",
+    "release_sha256": "618296dcc8e3ee53b81234c299cc028a6826fa2398ea16c3b79cd33b256d7140"
+  },
+  "myMiD/datasets/datasets/base_dataset.py": {
+    "source": "MID/my_affectgpt/datasets/datasets/base_dataset.py",
+    "source_sha256": "9cc1f3435f5cc8e1cfbc7bf551d0518a7197c3f2da789ed5889e61831341152c",
+    "release_sha256": "dd40b530c756890ef35c129cd336fc6eed3c2612af4e90f0d4b4017088124106"
+  },
+  "myMiD/models/blip2.py": {
+    "source": "MID/my_affectgpt/models/blip2.py",
+    "source_sha256": "06e2e137673859a64a8b752132ccc5558c495282ef35ed548bef9befb99a2915",
+    "release_sha256": "5424a10d74936df77ae3f776b42b938bfcc32aa9fbff35e43b5f0807a4fff1e0"
+  },
+  "myMiD/models/tokenizer.py": {
+    "source": "MID/my_affectgpt/models/tokenizer.py",
+    "source_sha256": "180542e58f89959c40fb8177b3f28b233bbe8fbb2e2be592d1cc78f0fc2c42f2",
+    "release_sha256": "c8b8f60754f990bc3c6cb1a1681f0a42ef8c7344d243d202f36c95ceb9f8b2c7"
+  },
+  "myMiD/models/mid.py": {
+    "source": "MID/my_affectgpt/models/mid.py",
+    "source_sha256": "455a1637b5ab31b36440d2fbdf1f215c7d58696ce71cc8beeea1c514595e67f0",
+    "release_sha256": "ff5cf5186d968c578fd1362950ff8d0fd4303115602e98d005f42ec4ca71d70a"
+  },
+  "myMiD/models/mid_context.py": {
+    "source": "MID/my_affectgpt/models/mid_context.py",
+    "source_sha256": "aad14b61cf2fcabbe4abfec0815ce47f928788201e745de1f1f8585c1e35427a",
+    "release_sha256": "25dd36835304a56d262726e09399e850055f91d2c0d66fd7518b673dbc4b369c"
+  },
+  "myMiD/third_party/dialoguernn.py": {
+    "source": "DialogueRNN/model.py",
+    "source_sha256": "09c1d9d5c4a5d647d3b17a40c5cafd72a3abea8b495e94caa34c35c8a7f3863f",
+    "release_sha256": "6cf06ec7636a1c3908b0da05c190f5578bf68fe63beced162eafd360ae93eb96"
+  },
+  "myMiD/datasets/datasets/instructerc_features.py": {
+    "source": "MID/my_affectgpt/datasets/datasets/instructerc_features.py",
+    "source_sha256": "b35f589e44fb7656a258611f649f45a0f3528202d5deab4bec6d665d41e3878a",
+    "release_sha256": "3ef32512f234bec451c0ce0f401eafaf49978dd20f70814dc2aac8e63fd026c0"
+  },
+  "train.py": {
+    "source": "MID/train.py",
+    "source_sha256": "ee996860491ad0e8da0592fb487126e2eb2ef03aa77c05bcf18f4e967500f826",
+    "release_sha256": "b42f52aef6193b575fc439c7ea12c883cbb7b782c37e2d9a57384bfb0ecf5eb8"
+  },
+  "config.py": {
+    "source": "MID/config.py",
+    "source_sha256": "ee89eb278a6b36b2686845ffe1ba7040e1e1869aa4ebbf8f9d76e39b3e32aea0",
+    "release_sha256": "1ee91f465a75ba1949a60ce61ee06c54ca87477ca14e262ea6540597ebf06cac"
+  },
+  "train_configs/MiD_iemocap.yaml": {
+    "source": "MID/train_configs/MiD_iemocap.yaml",
+    "source_sha256": "5791fbf28caa76cff1192183caded6ce996972f77d22370679edf99010ac0531",
+    "release_sha256": "5791fbf28caa76cff1192183caded6ce996972f77d22370679edf99010ac0531"
+  },
+  "train_configs/MiD_meld.yaml": {
+    "source": "MID/train_configs/MiD_meld.yaml",
+    "source_sha256": "a1930b892d011cb4ed1cb6ebc1ec8b05282718fad92ed7b82c5e0fb767809677",
+    "release_sha256": "a1930b892d011cb4ed1cb6ebc1ec8b05282718fad92ed7b82c5e0fb767809677"
+  },
+  "myMiD/inference_utils.py": {
+    "source": "MID/inference_instructerc_features.py",
+    "source_sha256": "95982ac3d95ec9e42b53f588676fd2b48972c78e3f110cb01be2f36f62ef712f",
+    "release_sha256": "1ebe4f86bb37a5bc7a49dc95b1aa93c557288b328d9306cd2d61a86d55fd075a"
+  },
+  "myMiD/inference_loader.py": {
+    "source": "MID/scripts/inference_iemocap_top3_choice_checkpoints.py",
+    "source_sha256": "291bfce10572ac05b04eb886fc1ac70b48cc8c150ce487ecfdddc6b8251b6405",
+    "release_sha256": "fc08f858d59fae522645eaf5eda47de6f73833e859a7634fc8e3573de8e42ae1"
+  },
+  "inference.py": {
+    "source": "MID/scripts/inference_iemocap_rationale_checkpoint_stage1_prompt.py",
+    "source_sha256": "5e587866402902324255a94d1092769ef42afad7978e7f5bafef28d5e651dae9",
+    "release_sha256": "db02cb93bdcf386e988b8ac007594781d2b391191c6fc229a7e2d2e7aa5626e3"
+  },
+  "LICENSE": {
+    "source": "MID/LICENSE",
+    "source_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "release_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+}

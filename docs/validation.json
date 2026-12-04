@@ -1,0 +1,75 @@
+{
+  "kind": "CPU structural and numerical regression checks with a tiny randomly initialized Qwen2 backbone",
+  "full_checkpoint_evaluation": true,
+  "datasets": {
+    "iemocap": {
+      "annotation_count": 1623,
+      "checked_sample_indices": [
+        0,
+        811,
+        1622
+      ],
+      "config_byte_identical": true,
+      "prompt_tokens_and_features_identical": true,
+      "state_dict_names_shapes_and_initial_values_identical": true,
+      "state_dict_tensor_count": 207,
+      "max_feature_absolute_difference": 0.0,
+      "forward_loss_and_auxiliary_losses_identical": true
+    },
+    "meld": {
+      "annotation_count": 2610,
+      "checked_sample_indices": [
+        0,
+        1305,
+        2609
+      ],
+      "config_byte_identical": true,
+      "prompt_tokens_and_features_identical": true,
+      "state_dict_names_shapes_and_initial_values_identical": true,
+      "state_dict_tensor_count": 207,
+      "max_feature_absolute_difference": 0.0,
+      "forward_loss_and_auxiliary_losses_identical": true
+    }
+  },
+  "legacy_inference_core_ast_identical": true,
+  "entrypoint_import_checks": {
+    "train.py --help": "passed",
+    "inference.py --help": "passed"
+  },
+  "static_undefined_name_check": "passed (ruff F821, F822, F823)",
+  "source_files_unchanged": true,
+  "full_checkpoint_evaluations": [
+    {
+      "checkpoint": "checkpoint_000006_loss_1.007.pth",
+      "dataset": "iemocap",
+      "count": 1623,
+      "batch_size": 100,
+      "inference_dtype": "bfloat16",
+      "max_new_tokens": 8,
+      "seed": 20260927,
+      "accuracy": 0.7319778188539742,
+      "weighted_f1": 0.7313460131599057,
+      "original_script_prediction_differences": 0,
+      "original_script_raw_output_differences": 0,
+      "original_script_maximum_first_token_probability_difference": 0.0,
+      "saved_bf16_json_prediction_differences": 15,
+      "local_evidence": "output/checkpoint006_iemocap_test_bs100_20261204/comparison_vs_legacy.json"
+    },
+    {
+      "checkpoint": "checkpoint_000006_loss_1.007.pth",
+      "dataset": "iemocap",
+      "count": 1623,
+      "batch_size": 1,
+      "inference_dtype": "bfloat16",
+      "max_new_tokens": 8,
+      "seed": 20260927,
+      "accuracy": 0.7344423906346272,
+      "weighted_f1": 0.7338501743079724,
+      "correct": 1192,
+      "prediction_changes_vs_batch100": 13,
+      "prediction_changes_vs_saved_json": 18,
+      "local_evidence": "output/checkpoint006_iemocap_test_bs1_20261204/comparison_bs1_vs_bs100.json"
+    }
+  ],
+  "package_namespace": "myMiD"
+}
